@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+
+body{
+background: linear-gradient(135deg,#667eea,#764ba2);
+font-family: Arial;
+padding:40px;
+color:white;
+}
+
+.card{
+background:white;
+color:black;
+padding:20px;
+border-radius:15px;
+width:500px;
+margin:auto;
+}
+
+button{
+padding:10px;
+background:#667eea;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Welcome {{username}}</h2>
+
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="file">
+<button type="submit">Upload</button>
+</form>
+
+<h3>Your Files</h3>
+
+<ul>
+
+{% for file in files %}
+
+<li>
+
+{{file}}
+
+<form action="/decrypt" method="POST" style="display:inline;">
+<input type="hidden" name="file" value="{{file}}">
+<button type="submit">Download</button>
+</form>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+</body>
+</html>
